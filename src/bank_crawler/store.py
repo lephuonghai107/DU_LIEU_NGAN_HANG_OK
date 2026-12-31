@@ -62,9 +62,15 @@ def latest_by_bank(observations: list[dict], tickers: list[str]) -> list[dict]:
         row: dict = {"ticker": ticker}
         for metric in metrics:
             cands = [o for o in observations
-                     if o["ticker"] == ticker and o["metric"] == metric and o["period_end"]]
-            # Prefer direct disclosure over derived, consolidated scope, then newest.
-            cands.sort(key=lambda o: (o["period_end"], 0 if o["derived"] else 1,
+                     if o["ticker"] == ticker and o["metric"] == metric
+                     and o["period_end"] and o["confidence"] != "low"]
+            # Newest period first; within it prefer exact-date periods,
+            # high confidence, direct disclosure, consolidated scope.
+            conf = {"high": 2, "medium": 1, "low": 0}
+            cands.sort(key=lambda o: (o["period_end"],
+                                      0 if len(o["period"]) == 4 else 1,
+                                      conf.get(o["confidence"], 0),
+                                      0 if o["derived"] else 1,
                                       1 if o["scope"] == "hop_nhat" else 0))
             best = cands[-1] if cands else None
             row[f"{metric}_pct"] = best["value_pct"] if best else ""

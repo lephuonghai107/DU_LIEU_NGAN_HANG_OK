@@ -229,7 +229,7 @@ def extract_observations(
                 if metric in {"car", "car_tier1"} and is_minimum:
                     continue
                 before_value = sn[max(0, value_pos - 30):value_pos]
-                if any(w in before_value for w in ("tren ", "toi thieu", "yeu cau", "dat muc")):
+                if any(w in before_value for w in ("tren ", "toi thieu", "yeu cau", "dat muc", "hon ", "khoang ", "xap xi", "gan ", "duoi ", "it nhat", "nguong ")):
                     continue  # "duy trì trên 12%", "mức 8% NHNN yêu cầu": not a disclosed value
                 # Scope/segment from the local window, not the whole page chunk.
                 window = sn[max(0, label_match.start() - 120):value_pos + 40]
