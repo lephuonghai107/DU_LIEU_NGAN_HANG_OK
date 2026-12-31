@@ -120,3 +120,16 @@ def test_minimum_car_rejected_english():
 
 def test_six_month_period():
     assert extract_period("Báo cáo tỷ lệ an toàn vốn 6 tháng đầu năm 2026") == ("30/06/2026", "2026-06-30")
+
+
+def test_column_major_car_table_shb():
+    text = "\n".join([
+        "Chỉ tiêu", "Riêng lẻ", "Hợp nhất", "Vốn tự có",
+        "Tỷ lệ vốn cấp 1 (=A1/B)", "Tỷ lệ an toàn vốn (=A/B)",
+        "94.201.658", "73.964.966", "817.364.792", "9,05%", "11,53%",
+        "98.451.108", "75.019.055", "833.733.768", "9,00%", "11,81%"])
+    found = obs(text, "Báo cáo tỷ lệ an toàn vốn 6 tháng đầu năm 2026", ticker="SHB")
+    got = {(o.metric, o.scope): o.value_pct for o in found}
+    assert got == {("car_tier1", "rieng_le"): 9.05, ("car", "rieng_le"): 11.53,
+                   ("car_tier1", "hop_nhat"): 9.0, ("car", "hop_nhat"): 11.81}
+    assert all(o.period_end == "2026-06-30" for o in found)
