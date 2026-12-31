@@ -22,7 +22,7 @@ seed chuyên mục được crawl từ trang chủ + sitemap và lọc theo từ
 
 ## Nguyên tắc dữ liệu
 
-1. **Chỉ nguồn chính thức**: domain của ngân hàng (kèm subdomain/CDN của ngân
+1. **Nguồn chính thức là chính**: domain của ngân hàng (kèm subdomain/CDN của ngân
    hàng). Không lấy số từ báo chí, CafeF, Vietstock hay bản sao bên thứ ba.
 2. **Không bịa số**: một giá trị chỉ được ghi khi nhãn chỉ tiêu và số % nằm
    cùng câu/dòng bảng. Mức CAR tối thiểu theo quy định (8%) không phải CAR

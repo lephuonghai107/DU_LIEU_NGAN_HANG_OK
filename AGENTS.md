@@ -1,6 +1,8 @@
 # Quy tắc repo
 
-- Chỉ crawl website chính thức của ngân hàng trong `config/banks.json`
+- Crawl website chính thức của ngân hàng trong `config/banks.json`; riêng CAR
+  được dùng thêm gương Vietstock doctype=31 theo chỉ đạo người dùng 31/12/2026,
+  luôn gắn nhãn `vietstock_car_report`
   (domain + subdomain/CDN của ngân hàng). Không dùng báo chí/aggregator làm nguồn số.
 - Tái sử dụng dữ liệu đã có trước khi tải mới: kiểm tra `data/documents.csv`
   và `data/observations.csv`; tài liệu không đổi (ETag/Last-Modified) không tải lại.

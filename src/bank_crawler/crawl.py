@@ -13,6 +13,7 @@ from .extract import derive_deposit_from_spread, extract_observations
 from .fetch import Fetcher
 from .normalize import extract_period, norm
 from .store import (merge_documents, merge_observations, read_csv, write_outputs)
+from .vietstock import crawl_vietstock_car
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -163,6 +164,15 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
             heapq.heappush(queue, (-score, depth + 1, child, (anchor or fetched.title)[:300], fetched.final_url or url))
             queued.add(child)
 
+    # User-directed Vietstock CAR mirror (doctype=31), labelled separately.
+    vs_obs, vs_docs = crawl_vietstock_car(
+        bank, fetcher, since_year=since_year, existing_docs=existing_docs,
+        refresh=refresh, now=_now(), delay=fetcher.delay)
+    observations.extend(vs_obs)
+    documents.extend(vs_docs)
+    stats["pages_fetched"] += len(vs_docs)
+    stats["pages_ok"] += sum(1 for d in vs_docs if str(d["status"]).startswith("2"))
+    stats["errors"] += sum(1 for d in vs_docs if d.get("error"))
     stats["observations"] = len(observations)
     return observations, documents, stats
 
