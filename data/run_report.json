@@ -1,16 +1,48 @@
 {
-  "started_at": "2026-12-31T07:47:50+00:00",
+  "started_at": "2026-12-31T08:11:38+00:00",
   "banks": [
     {
-      "ticker": "SSB",
-      "pages_fetched": 40,
-      "pages_ok": 24,
-      "unchanged_304": 16,
+      "ticker": "LPB",
+      "pages_fetched": 50,
+      "pages_ok": 40,
+      "unchanged_304": 0,
+      "errors": 10,
+      "observations": 0
+    },
+    {
+      "ticker": "OCB",
+      "pages_fetched": 70,
+      "pages_ok": 70,
+      "unchanged_304": 0,
       "errors": 0,
-      "observations": 2
+      "observations": 0
+    },
+    {
+      "ticker": "SHB",
+      "pages_fetched": 6,
+      "pages_ok": 0,
+      "unchanged_304": 0,
+      "errors": 6,
+      "observations": 0
+    },
+    {
+      "ticker": "SSB",
+      "pages_fetched": 70,
+      "pages_ok": 69,
+      "unchanged_304": 0,
+      "errors": 1,
+      "observations": 16
+    },
+    {
+      "ticker": "VPB",
+      "pages_fetched": 32,
+      "pages_ok": 26,
+      "unchanged_304": 0,
+      "errors": 6,
+      "observations": 8
     }
   ],
-  "finished_at": "2026-12-31T07:48:31+00:00",
-  "total_observations": 53,
-  "total_documents": 80
+  "finished_at": "2026-12-31T08:31:41+00:00",
+  "total_observations": 109,
+  "total_documents": 371
 }
