@@ -116,3 +116,7 @@ def test_iso_filename_period():
 def test_minimum_car_rejected_english():
     assert obs("Minimum CAR 8,0%", "Pillar 3 31/12/2025", ticker="VIB") == []
     assert obs("CAR hợp nhất khoảng 14%", "IR 2026", ticker="VPB") == []
+
+
+def test_six_month_period():
+    assert extract_period("Báo cáo tỷ lệ an toàn vốn 6 tháng đầu năm 2026") == ("30/06/2026", "2026-06-30")
