@@ -1,16 +1,16 @@
 {
-  "started_at": "2026-12-31T07:33:20+00:00",
+  "started_at": "2026-12-31T07:47:50+00:00",
   "banks": [
     {
       "ticker": "SSB",
-      "pages_fetched": 80,
-      "pages_ok": 80,
-      "unchanged_304": 0,
+      "pages_fetched": 40,
+      "pages_ok": 24,
+      "unchanged_304": 16,
       "errors": 0,
-      "observations": 53
+      "observations": 2
     }
   ],
-  "finished_at": "2026-12-31T07:37:19+00:00",
+  "finished_at": "2026-12-31T07:48:31+00:00",
   "total_observations": 53,
   "total_documents": 80
 }
