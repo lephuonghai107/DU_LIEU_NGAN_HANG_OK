@@ -43,6 +43,8 @@ METRICS = {
         "patterns": [
             r"lai suat cho vay(?: khcn| khdn| khach hang ca nhan| khach hang doanh nghiep)? binh quan",
             r"lai suat cho vay binh quan",
+            r"average lending interest rate",
+            r"average lending rate",
         ],
         "range": (2.0, 25.0),
     },
@@ -52,6 +54,9 @@ METRICS = {
             r"lai suat huy dong binh quan",
             r"lai suat tien gui binh quan",
             r"lai suat huy dong von binh quan",
+            r"average deposit interest rate",
+            r"average deposit rate",
+            r"average mobilization interest rate",
         ],
         "range": (0.1, 15.0),
     },
@@ -60,6 +65,8 @@ METRICS = {
         "patterns": [
             r"chenh lech lai suat (?:tien gui va cho vay|cho vay va huy dong|cho vay va tien gui|huy dong va cho vay) binh quan",
             r"chenh lech lai suat binh quan",
+            r"interest rate spread",
+            r"spread between (?:average )?(?:deposit and lending|lending and deposit)",
         ],
         "range": (0.0, 10.0),
     },

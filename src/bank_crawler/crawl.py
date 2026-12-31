@@ -66,14 +66,14 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
     seeds = list(dict.fromkeys(seeds))
 
     # Priority queue: (-score, depth, url). Seeds start at top priority.
-    queue: list[tuple[int, int, str, str]] = []
+    queue: list[tuple[int, int, str, str, str]] = []
     queued: set[str] = set()
     for seed in seeds:
-        heapq.heappush(queue, (-1000, 0, seed, ""))
+        heapq.heappush(queue, (-1000, 0, seed, "", bank["homepage"]))
         queued.add(seed)
     for url in _sitemap_urls(fetcher, bank):
         if url not in queued and same_bank_host(url, domains):
-            heapq.heappush(queue, (-score_link(url), 1, url, ""))
+            heapq.heappush(queue, (-score_link(url), 1, url, "", bank["homepage"]))
             queued.add(url)
 
     visited: set[str] = set()
@@ -84,7 +84,7 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
              "unchanged_304": 0, "errors": 0, "observations": 0}
 
     while queue and stats["pages_fetched"] < max_pages:
-        neg_score, depth, url, hint_title = heapq.heappop(queue)
+        neg_score, depth, url, hint_title, parent_url = heapq.heappop(queue)
         if url in visited:
             continue
         visited.add(url)
@@ -98,6 +98,7 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
             url,
             etag="" if refresh else old.get("etag", ""),
             last_modified="" if refresh else old.get("last_modified", ""),
+            referer=parent_url,
         )
         stats["pages_fetched"] += 1
         if fetched.status == 304:
@@ -147,10 +148,11 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
             if not same_bank_host(child, domains):
                 continue
             score = score_link(child, anchor)
-            if urlparse(child).path.lower().endswith(DOC_EXTENSIONS) and doc_type != "other":
-                score = max(score, 110 if doc_type == "annual_report" else 140)
+            child_type = classify_document(child, anchor)
+            if urlparse(child).path.lower().endswith(DOC_EXTENSIONS) and child_type != "other":
+                score = max(score, 110 if child_type == "annual_report" else 140)
             is_doc = urlparse(child).path.lower().endswith(DOC_EXTENSIONS)
-            if score < 30 and not (depth == 0 and score >= 0 and not is_doc):
+            if score < 30 and not (depth == 0 and url == bank["homepage"] and not is_doc):
                 continue
             if is_doc and score < 35:
                 continue
@@ -158,7 +160,7 @@ def crawl_bank(bank: dict, fetcher: Fetcher, *, max_pages: int = 120,
                 year_m = re.search(r"(20\d{2})", child + " " + anchor)
                 if year_m and int(year_m.group(1)) < since_year:
                     continue
-            heapq.heappush(queue, (-score, depth + 1, child, (anchor or fetched.title)[:300]))
+            heapq.heappush(queue, (-score, depth + 1, child, (anchor or fetched.title)[:300], fetched.final_url or url))
             queued.add(child)
 
     stats["observations"] = len(observations)

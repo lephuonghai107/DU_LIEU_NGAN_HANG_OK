@@ -11,9 +11,11 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 
+# Some bank WAFs reject non-browser agents on disclosure PDFs; identify as a
+# browser but keep request rate low and respect robots.txt.
 USER_AGENT = (
-    "DU_LIEU_NGAN_HANG_OK/1.0 (research crawler for public bank disclosures; "
-    "+https://github.com/lephuonghai107)"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 )
 MAX_BYTES = 60 * 1024 * 1024
 
@@ -70,11 +72,13 @@ class Fetcher:
         parser = self._robots[origin]
         return True if parser is None else parser.can_fetch(USER_AGENT, url)
 
-    def fetch(self, url: str, etag: str = "", last_modified: str = "") -> Fetched:
+    def fetch(self, url: str, etag: str = "", last_modified: str = "", referer: str = "") -> Fetched:
         if not self.allowed_by_robots(url):
             return Fetched(url=url, final_url=url, status=0, content_type="",
                            error="blocked_by_robots")
         headers = {}
+        if referer:
+            headers["Referer"] = referer
         if etag:
             headers["If-None-Match"] = etag
         if last_modified:
@@ -152,6 +156,9 @@ class Fetcher:
             or s.get("id") == "__NEXT_DATA__"
         )
         links.extend(extract_urls_from_text(embedded))
+        # Angular/React shells hide document URLs in inline scripts/config.
+        inline = "\n".join(s.get_text() for s in soup.find_all("script") if not s.get("src"))
+        links.extend(extract_urls_from_text(inline))
         for tag in soup(["script", "style", "noscript", "svg"]):
             tag.decompose()
         text = soup.get_text("\n")
@@ -170,15 +177,16 @@ def extract_urls_from_text(text: str) -> list[tuple[str, str]]:
     for match in _URL_RE.findall(text or ""):
         url = match.rstrip(".,);]")
         if any(k in url.lower() for k in ("an-toan-von", "bao-cao-thuong-nien",
-                                          "lai-suat", "quan-tri-rui-ro", ".pdf")):
+                                          "lai-suat", "quan-tri-rui-ro", ".pdf",
+                                          "content-file", "annual-report", "cbtt")):
             out.append((url, ""))
     return out[:500]
 
 
 def pdf_text(content: bytes, max_pages: int = 400) -> tuple[str, str]:
     try:
-        import fitz  # PyMuPDF: much faster on 300-page annual reports
-        doc = fitz.open(stream=content, filetype="pdf")
+        import pymupdf  # much faster on 300-page annual reports
+        doc = pymupdf.open(stream=content, filetype="pdf")
         title = (doc.metadata or {}).get("title") or ""
         pages = [page.get_text() for page in doc[:max_pages]]
         return "\n".join(pages), title

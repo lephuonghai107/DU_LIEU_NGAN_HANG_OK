@@ -95,3 +95,15 @@ def test_floor_phrasing_rejected_and_circular_year_ignored():
 def test_filename_period_patterns():
     assert extract_period("Cong bo LSCV Binh quan KHDN 032026.pdf")[1] == "2026-03-31"
     assert extract_period("LAI SUAT T11.2026.pdf")[1] == "2026-11-30"
+
+
+def test_english_average_rate_labels():
+    text = ("Average lending interest rate 8,65%/year\n"
+            "Average deposit interest rate 5,12%/year\n"
+            "Interest rate spread 3,53%")
+    obs = extract_observations(ticker="OCB", text=text, title="Lai suat 06/2026",
+                               source_url="https://ocb.com.vn/en/tools/lai-suat",
+                               source_type="html", retrieved_at="2026-12-31")
+    got = {o.metric: o.value_pct for o in obs}
+    assert got == {"avg_lending_rate": 8.65, "avg_deposit_rate": 5.12,
+                   "rate_spread": 3.53}
