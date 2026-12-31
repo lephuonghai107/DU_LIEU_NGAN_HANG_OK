@@ -188,6 +188,52 @@ def extract_observations(
                     retrieved_at=retrieved_at,
                 ).finalize())
 
+    # Column-major CAR table (e.g. SHB disclosure PDF): labels
+    # "Tỷ lệ vốn cấp 1 (=A1/B)" / "Tỷ lệ an toàn vốn (=A/B)" appear first,
+    # then each scope column's numbers, ending with tier1% and CAR% pairs
+    # under a Riêng lẻ | Hợp nhất header.
+    for idx in range(len(lines) - 1):
+        if ("ty le von cap 1" in norm(lines[idx])
+                and "ty le an toan von" in norm(lines[idx + 1])):
+            header = norm(" ".join(lines[max(0, idx - 40):idx]))
+            if "rieng le" not in header or "hop nhat" not in header:
+                continue
+            pct_lines = []
+            for follow in lines[idx + 2:idx + 47]:
+                m = re.fullmatch(r"(\d{1,3}(?:[.,]\d{1,3})?)\s*%", follow)
+                if m:
+                    pct_lines.append(parse_percent(m.group(1)))
+            if len(pct_lines) < 4:
+                continue
+            period, period_end = title_period, title_period_end
+            if not period:
+                period, period_end = extract_period(" ".join(lines[:60]))
+            scopes = (["rieng_le", "hop_nhat"]
+                      if header.rfind("rieng le") < header.rfind("hop nhat")
+                      else ["hop_nhat", "rieng_le"])
+            for block_no, scope in enumerate(scopes):
+                tier1, car = pct_lines[block_no * 2], pct_lines[block_no * 2 + 1]
+                for metric, value in (("car_tier1", tier1), ("car", car)):
+                    if value is None or not (4.0 <= value <= 35.0):
+                        continue
+                    key = (metric, value, period_end, scope, "")
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    table_values.add((metric, value))
+                    observations.append(Observation(
+                        ticker=ticker, metric=metric, value_pct=value,
+                        period=period, period_end=period_end, scope=scope,
+                        source_url=source_url, source_title=title,
+                        source_type=source_type,
+                        published_date=published_date,
+                        evidence=(f"{lines[idx]} / {lines[idx + 1]}: "
+                                  f"{tier1}% / {car}% ({scope})"),
+                        confidence="high" if period else "medium",
+                        retrieved_at=retrieved_at,
+                    ).finalize())
+            break
+
     # Units are single lines, adjacent-line joins (wrapped sentences) and
     # sentences inside long lines. A label and its value must share a unit:
     # navigation/footer text between them can no longer create false values.
