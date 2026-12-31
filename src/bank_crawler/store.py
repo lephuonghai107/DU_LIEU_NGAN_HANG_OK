@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 OBS_FIELDS = ["obs_id", "ticker", "metric", "value_pct", "period", "period_end",
@@ -116,6 +117,13 @@ def write_outputs(data_dir: Path, observations: list[dict],
                 latest, coverage)
 
 
+_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _clean(value):
+    return _ILLEGAL.sub("", value) if isinstance(value, str) else value
+
+
 def write_excel(path: Path, observations, documents, latest, coverage) -> None:
     try:
         from openpyxl import Workbook
@@ -136,7 +144,7 @@ def write_excel(path: Path, observations, documents, latest, coverage) -> None:
         for cell in ws[1]:
             cell.font = Font(bold=True)
         for row in rows:
-            ws.append([row.get(f, "") for f in fields])
+            ws.append([_clean(row.get(f, "")) for f in fields])
         ws.freeze_panes = "A2"
         ws.auto_filter.ref = ws.dimensions
         for col, field_name in enumerate(fields, start=1):
