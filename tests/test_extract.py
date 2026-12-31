@@ -111,3 +111,8 @@ def test_english_average_rate_labels():
 
 def test_iso_filename_period():
     assert extract_period("SeABank_CAR_2026.06.30.pdf") == ("30/06/2026", "2026-06-30")
+
+
+def test_minimum_car_rejected_english():
+    assert obs("Minimum CAR 8,0%", "Pillar 3 31/12/2025", ticker="VIB") == []
+    assert obs("CAR hợp nhất khoảng 14%", "IR 2026", ticker="VPB") == []

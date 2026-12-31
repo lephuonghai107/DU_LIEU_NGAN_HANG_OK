@@ -151,7 +151,7 @@ def extract_observations(
                 continue
             pcts = _PCT_RE.findall(ln)
             if not pcts or any(w in ln.split(pcts[0])[0][-40:]
-                               for w in ("toi thieu", "tren ", "yeu cau")):
+                               for w in ("toi thieu", "minimum", "tren ", "yeu cau", "hon ", "khoang ")):
                 continue
             header = norm(" ".join(lines[max(0, idx - 40):idx]))
             scopes: list[str] = []
@@ -225,7 +225,8 @@ def extract_observations(
                 if not (lo <= value <= hi):
                     continue
                 value_pos = label_match.end() + tail.find(pcts[0])
-                is_minimum = "toi thieu" in sn[max(0, label_match.start() - 40):value_pos]
+                is_minimum = ("toi thieu" in sn[max(0, label_match.start() - 40):value_pos]
+                              or "minimum" in sn[max(0, label_match.start() - 40):value_pos])
                 if metric in {"car", "car_tier1"} and is_minimum:
                     continue
                 before_value = sn[max(0, value_pos - 30):value_pos]
