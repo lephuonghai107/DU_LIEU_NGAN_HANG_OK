@@ -75,6 +75,10 @@ def extract_period(text: str) -> tuple[str, str]:
             return f"{d:02d}/{mo:02d}/{y}", date(y, mo, d).isoformat()
         except ValueError:
             pass
+    m = re.search(r"\b6 thang dau nam (20\d{2})\b", n)
+    if m:
+        y = int(m.group(1))
+        return f"30/06/{y}", date(y, 6, 30).isoformat()
     m = _MONTH_RE.search(n) or _MONTH_SLASH_RE.search(n)
     if m:
         mo, y = int(m.group(1)), int(m.group(2))
