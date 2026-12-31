@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "du-lieu-ngan-hang-ok"
+version = "1.0.0"
+description = "Crawl CAR, báo cáo thường niên, lãi suất cho vay/huy động bình quân từ website chính thức của 28 ngân hàng Việt Nam"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32", "beautifulsoup4>=4.12", "pypdf>=5.0", "PyMuPDF>=1.24", "openpyxl>=3.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

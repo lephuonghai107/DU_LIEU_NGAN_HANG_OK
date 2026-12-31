@@ -1,0 +1,416 @@
+{
+  "source": "Tickers from Demo_Camel.xlsx (CAMEL/Data/CAMEL_full, 28 banks, latest REPORT_DATE 2026-09-30). Domains/seeds are official bank websites only.",
+  "banks": [
+    {
+      "ticker": "ABB",
+      "name": "Ngân hàng TMCP An Bình (ABBank)",
+      "homepage": "https://www.abbank.vn/",
+      "domains": [
+        "abbank.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.abbank.vn/thong-tin/bao-cao-taichinh.html"
+        ],
+        "annual_report": [
+          "https://abbank.vn/thong-tin/bao-cao-thuong-nien-tochuc.html"
+        ]
+      }
+    },
+    {
+      "ticker": "ACB",
+      "name": "Ngân hàng TMCP Á Châu (ACB)",
+      "homepage": "https://www.acb.com.vn/",
+      "domains": [
+        "acb.com.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "BAB",
+      "name": "Ngân hàng TMCP Bắc Á (BAC A BANK)",
+      "homepage": "https://www.baca-bank.vn/",
+      "domains": [
+        "baca-bank.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "BID",
+      "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)",
+      "homepage": "https://www.bidv.com.vn/",
+      "domains": [
+        "bidv.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.bidv.com.vn/vn/quan-he-nha-dau-tu/"
+        ]
+      }
+    },
+    {
+      "ticker": "BVB",
+      "name": "Ngân hàng TMCP Bản Việt (BVBank)",
+      "homepage": "https://www.bvbank.net.vn/",
+      "domains": [
+        "bvbank.net.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://bvbank.net.vn/thong-tin-co-dong?category=BAO_CAO_THUONG_NIEN"
+        ],
+        "annual_report": [
+          "https://bvbank.net.vn/thong-tin-co-dong?category=BAO_CAO_THUONG_NIEN"
+        ]
+      }
+    },
+    {
+      "ticker": "CTG",
+      "name": "Ngân hàng TMCP Công Thương Việt Nam (VietinBank)",
+      "homepage": "https://www.vietinbank.vn/",
+      "domains": [
+        "vietinbank.vn",
+        "investor.vietinbank.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://investor.vietinbank.vn/vi/faqs.aspx"
+        ]
+      }
+    },
+    {
+      "ticker": "EIB",
+      "name": "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam (Eximbank)",
+      "homepage": "https://www.eximbank.com.vn/",
+      "domains": [
+        "eximbank.com.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "HDB",
+      "name": "Ngân hàng TMCP Phát triển TP. Hồ Chí Minh (HDBank)",
+      "homepage": "https://www.hdbank.com.vn/",
+      "domains": [
+        "hdbank.com.vn",
+        "cdn.hdbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://hdbank.com.vn/vi/investor/thong-tin-nha-dau-tu/quan-he-co-dong/cong-bo-thong-tin-thong-tin-khac"
+        ],
+        "annual_report": [
+          "https://cdn.hdbank.com.vn/hdbank/bctn/2025/v1/index.html"
+        ]
+      }
+    },
+    {
+      "ticker": "KLB",
+      "name": "Ngân hàng TMCP Kiên Long (KienlongBank)",
+      "homepage": "https://www.kienlongbank.com/",
+      "domains": [
+        "kienlongbank.com"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "LPB",
+      "name": "Ngân hàng TMCP Lộc Phát Việt Nam (LPBank)",
+      "homepage": "https://www.lpbank.com.vn/",
+      "domains": [
+        "lpbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://lpbank.com.vn/nha-dau-tu/bao-cao"
+        ]
+      }
+    },
+    {
+      "ticker": "MBB",
+      "name": "Ngân hàng TMCP Quân đội (MB)",
+      "homepage": "https://www.mbbank.com.vn/",
+      "domains": [
+        "mbbank.com.vn",
+        "news.mbbank.com.vn",
+        "webcdn.mbbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.mbbank.com.vn/nha-dau-tu/thong-bao/bao-cao-thuong-nien-2025-2026-3-31-8-37-52"
+        ],
+        "annual_report": [
+          "https://www.mbbank.com.vn/nha-dau-tu/thong-bao/bao-cao-thuong-nien-2025-2026-3-31-8-37-52"
+        ]
+      }
+    },
+    {
+      "ticker": "MSB",
+      "name": "Ngân hàng TMCP Hàng Hải Việt Nam (MSB)",
+      "homepage": "https://www.msb.com.vn/",
+      "domains": [
+        "msb.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.msb.com.vn/nha-dau-tu/thong-tin-tai-chinh/"
+        ],
+        "rates": [
+          "https://www.msb.com.vn/ve-chung-toi/tin-tuc-va-su-kien/bao-cao-tinh-hinh-cong-bo-lai-suat-thang-05-2026/"
+        ]
+      }
+    },
+    {
+      "ticker": "NAB",
+      "name": "Ngân hàng TMCP Nam Á (Nam A Bank)",
+      "homepage": "https://www.namabank.com.vn/",
+      "domains": [
+        "namabank.com.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "NVB",
+      "name": "Ngân hàng TMCP Quốc Dân (NCB)",
+      "homepage": "https://www.ncb-bank.vn/",
+      "domains": [
+        "ncb-bank.vn"
+      ],
+      "seeds": {
+        "annual_report": [
+          "https://www.ncb-bank.vn/en/shareholders/Annual-Report"
+        ],
+        "investor": [
+          "https://www.ncb-bank.vn/en/shareholders/Financial-Report"
+        ]
+      }
+    },
+    {
+      "ticker": "OCB",
+      "name": "Ngân hàng TMCP Phương Đông (OCB)",
+      "homepage": "https://www.ocb.com.vn/",
+      "domains": [
+        "ocb.com.vn",
+        "webocb-api.ocb.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://ocb.com.vn/vi/nha-dau-tu"
+        ],
+        "car": [
+          "https://ocb.com.vn/vi/nha-dau-tu/cong-bo-thong-tin"
+        ],
+        "rates": [
+          "https://ocb.com.vn/en/tools/lai-suat"
+        ]
+      }
+    },
+    {
+      "ticker": "PCB",
+      "name": "Ngân hàng TMCP Đại Chúng Việt Nam (PVcomBank)",
+      "homepage": "https://www.pvcombank.com.vn/",
+      "domains": [
+        "pvcombank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.pvcombank.com.vn/nha-dau-tu/tin-tuc.html?page=2"
+        ],
+        "annual_report": [
+          "https://www.pvcombank.com.vn/static/2026/T6/Bao_cao_thuong_nien2025.pdf"
+        ]
+      }
+    },
+    {
+      "ticker": "PGB",
+      "name": "Ngân hàng TMCP Thịnh vượng và Phát triển (PGBank)",
+      "homepage": "https://www.pgbank.com.vn/",
+      "domains": [
+        "pgbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.pgbank.com.vn/nha-dau-tu/bao-cao-bach"
+        ],
+        "rates": [
+          "https://www.pgbank.com.vn/tin-tuc?page=1&q=lai-suat-cho-vay-binh-quan-12"
+        ]
+      }
+    },
+    {
+      "ticker": "SGB",
+      "name": "Ngân hàng TMCP Sài Gòn Công Thương (SAIGONBANK)",
+      "homepage": "https://www.saigonbank.com.vn/",
+      "domains": [
+        "saigonbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.saigonbank.com.vn/vi/support/so-do-trang"
+        ]
+      }
+    },
+    {
+      "ticker": "SHB",
+      "name": "Ngân hàng TMCP Sài Gòn - Hà Nội (SHB)",
+      "homepage": "https://www.shb.com.vn/",
+      "domains": [
+        "shb.com.vn"
+      ],
+      "seeds": {
+        "car": [
+          "https://www.shb.com.vn/category/nha-dau-tu/cong-bo-thong-tin/2026-cong-bo-thong-tin/",
+          "https://www.shb.com.vn/category/nha-dau-tu/cong-bo-thong-tin/2025-cong-bo-thong-tin/"
+        ],
+        "annual_report": [
+          "https://www.shb.com.vn/category/nha-dau-tu/bao-cao-thuong-nien/"
+        ],
+        "rates": [
+          "https://www.shb.com.vn/cong-bo-lai-suat-binh-quan-2/",
+          "https://www.shb.com.vn/category/tin-tuc/tin-ve-shb/page/2/"
+        ]
+      }
+    },
+    {
+      "ticker": "SSB",
+      "name": "Ngân hàng TMCP Đông Nam Á (SeABank)",
+      "homepage": "https://www.seabank.com.vn/",
+      "domains": [
+        "seabank.com.vn",
+        "cloud-cdn.seabank.com.vn"
+      ],
+      "seeds": {
+        "car": [
+          "https://www.seabank.com.vn/nha-dau-tu/quan-tri-rui-ro"
+        ],
+        "annual_report": [
+          "https://www.seabank.com.vn/nha-dau-tu/bao-cao-thuong-nien"
+        ],
+        "rates": [
+          "https://www.seabank.com.vn/tin-tuc/cong-bo-lai-suat-cho-vay/khach-hang-ca-nhan"
+        ]
+      }
+    },
+    {
+      "ticker": "STB",
+      "name": "Ngân hàng TMCP Sài Gòn Thương Tín (Sacombank)",
+      "homepage": "https://www.sacombank.com.vn/",
+      "domains": [
+        "sacombank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.sacombank.com.vn/trang-chu/nha-dau-tu/bao-cao.html/cf/nha-dau-tu/bao-cao-tai-chinh.html"
+        ]
+      }
+    },
+    {
+      "ticker": "TCB",
+      "name": "Ngân hàng TMCP Kỹ Thương Việt Nam (Techcombank)",
+      "homepage": "https://techcombank.com/",
+      "domains": [
+        "techcombank.com"
+      ],
+      "seeds": {
+        "investor": [
+          "https://techcombank.com/nha-dau-tu"
+        ],
+        "car": [
+          "https://techcombank.com/nha-dau-tu/thong-tin-tai-chinh/chi-so-noi-bat"
+        ]
+      }
+    },
+    {
+      "ticker": "TPB",
+      "name": "Ngân hàng TMCP Tiên Phong (TPBank)",
+      "homepage": "https://tpb.vn/",
+      "domains": [
+        "tpb.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "VAB",
+      "name": "Ngân hàng TMCP Việt Á (VietABank)",
+      "homepage": "https://www.vietabank.com.vn/",
+      "domains": [
+        "vietabank.com.vn",
+        "ir.vietabank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.vietabank.com.vn/nha-dau-tu/thong-bao-thong-tin.html",
+          "https://ir.vietabank.com.vn/en/information-disclosure"
+        ],
+        "car": [
+          "https://ir.vietabank.com.vn/en/financial-reports-2"
+        ],
+        "annual_report": [
+          "https://ir.vietabank.com.vn/en/annual-report-2"
+        ]
+      }
+    },
+    {
+      "ticker": "VBB",
+      "name": "Ngân hàng TMCP Việt Nam Thương Tín (Vietbank)",
+      "homepage": "https://www.vietbank.com.vn/",
+      "domains": [
+        "vietbank.com.vn"
+      ],
+      "seeds": {}
+    },
+    {
+      "ticker": "VCB",
+      "name": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)",
+      "homepage": "https://www.vietcombank.com.vn/",
+      "domains": [
+        "vietcombank.com.vn",
+        "portal.vietcombank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.vietcombank.com.vn/vi-VN/Nha-dau-tu",
+          "https://www.vietcombank.com.vn/vi-VN/Nha-dau-tu/Lich-su-kien"
+        ]
+      }
+    },
+    {
+      "ticker": "VIB",
+      "name": "Ngân hàng TMCP Quốc tế Việt Nam (VIB)",
+      "homepage": "https://www.vib.com.vn/",
+      "domains": [
+        "vib.com.vn"
+      ],
+      "seeds": {
+        "car": [
+          "https://www.vib.com.vn/vn/nha-dau-tu/cong-bo-thong-tin"
+        ],
+        "annual_report": [
+          "https://www.vib.com.vn/en/nha-dau-tu/bao-cao-thuong-nien"
+        ],
+        "rates": [
+          "https://www.vib.com.vn/en/lai-suat-vay-binh-quan"
+        ]
+      }
+    },
+    {
+      "ticker": "VPB",
+      "name": "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+      "homepage": "https://www.vpbank.com.vn/",
+      "domains": [
+        "vpbank.com.vn"
+      ],
+      "seeds": {
+        "investor": [
+          "https://www.vpbank.com.vn/quan-he-nha-dau-tu"
+        ],
+        "car": [
+          "https://www.vpbank.com.vn/quan-he-nha-dau-tu/cong-bo-ty-le-an-toan-von"
+        ],
+        "annual_report": [
+          "https://www.vpbank.com.vn/quan-he-nha-dau-tu/bao-cao-thuong-nien"
+        ]
+      }
+    }
+  ]
+}
