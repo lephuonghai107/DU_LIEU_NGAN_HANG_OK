@@ -107,3 +107,7 @@ def test_english_average_rate_labels():
     got = {o.metric: o.value_pct for o in obs}
     assert got == {"avg_lending_rate": 8.65, "avg_deposit_rate": 5.12,
                    "rate_spread": 3.53}
+
+
+def test_iso_filename_period():
+    assert extract_period("SeABank_CAR_2026.06.30.pdf") == ("30/06/2026", "2026-06-30")

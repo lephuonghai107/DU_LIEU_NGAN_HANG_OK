@@ -47,6 +47,13 @@ def extract_period(text: str) -> tuple[str, str]:
     """
     n = norm(text)
     n = re.sub(r"thong tu (?:so )?\d+/(20\d{2})[^ ]*", "thong tu", n)
+    m = re.search(r"\b(20\d{2})[/.\-](0?[1-9]|1[0-2])[/.\-](0?[1-9]|[12]\d|3[01])\b", n)
+    if m:  # ISO-like filename dates: CAR_2026.06.30.pdf
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        try:
+            return f"{d:02d}/{mo:02d}/{y}", date(y, mo, d).isoformat()
+        except ValueError:
+            pass
     m = re.search(r"\bt(0?[1-9]|1[0-2])[./\-](20\d{2})\b", n) or re.search(
         r"\b(0[1-9]|1[0-2])(20\d{2})\b", n)
     if m:
